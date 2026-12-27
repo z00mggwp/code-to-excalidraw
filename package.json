@@ -1,0 +1,9 @@
+{
+  "name": "code-to-excalidraw",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paste code or marked-up text, get it as an Excalidraw drawing with colours.",
+  "license": "MIT",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=22" }
+}

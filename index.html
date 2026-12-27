@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Code to Excalidraw — code blocks and coloured words for your drawing</title>
+<meta name="description" content="Paste code and get a syntax-highlighted block in Excalidraw, or colour and highlight single words. Runs in your browser.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Code to Excalidraw</h1>
+  <p>Syntax-highlighted code, or text with coloured and highlighted words. Copy, then press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>V</kbd> in Excalidraw. Nothing is uploaded.</p>
+</header>
+<main>
+  <fieldset class="row" id="mode">
+    <legend class="hidden">What are you pasting?</legend>
+    <label><input type="radio" name="mode" value="code" checked> Code</label>
+    <label><input type="radio" name="mode" value="words"> Words with colours</label>
+  </fieldset>
+
+  <section class="code">
+    <textarea id="code" spellcheck="false" placeholder="Paste code here" aria-label="Code"></textarea>
+    <div class="row">
+      <label>Language <select id="lang"><option value="auto">Guess</option></select></label>
+      <label>Colours <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label>Highlight lines <input id="marked" size="8" placeholder="2, 4-6"></label>
+      <label>Title <input id="title" size="12" placeholder="app.js"></label>
+      <label><input type="checkbox" id="numbers"> Line numbers</label>
+      <label><input type="checkbox" id="frame" checked> Window dots</label>
+    </div>
+  </section>
+
+  <section class="words">
+    <textarea id="words" spellcheck="false" placeholder="Type here" aria-label="Text"></textarea>
+    <div class="row" id="pens"><span>Select some words, then pick:</span></div>
+    <div class="row">
+      <label>Font <select id="font"><option value="hand">Hand-drawn</option><option value="normal">Normal</option><option value="code">Code</option></select></label>
+    </div>
+  </section>
+
+  <div class="row">
+    <label>Size <select id="size"><option value="16">S</option><option value="20" selected>M</option><option value="28">L</option><option value="36">XL</option></select></label>
+    <label>Lines <select id="rough"><option value="1">Sketchy</option><option value="0">Straight</option><option value="2">Very sketchy</option></select></label>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="row">
+    <button type="button" id="copy" class="main">Copy for Excalidraw</button>
+    <button type="button" id="download">Download .excalidraw</button>
+    <button type="button" id="example">Example</button>
+  </div>
+  <section aria-label="Preview"><div id="preview"></div></section>
+</main>
+<footer>
+  <p>Not affiliated with Excalidraw. <a href="https://github.com/z00mggwp/code-to-excalidraw">Source (MIT)</a></p>
+</footer>
+<script src="src/highlight.js"></script>
+<script src="src/marks.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
